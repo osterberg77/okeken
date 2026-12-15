@@ -1,0 +1,15 @@
+---
+import Calendar from '../components/Calendar';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCalendarEvents } from '../lib/events';
+import { dayKey } from '../lib/time';
+
+const events = await getCalendarEvents();
+const siteUrl = Astro.site!.origin;
+---
+
+<BaseLayout title="OK Eken – orientering i Åtvidaberg" ogTitle="OK Eken">
+  <main id="innehall" class="mx-auto max-w-[1240px] px-4 pt-2 pb-12 sm:px-8">
+    <Calendar client:load events={events} initialToday={dayKey(new Date())} siteUrl={siteUrl} />
+  </main>
+</BaseLayout>
