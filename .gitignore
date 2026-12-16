@@ -11,3 +11,22 @@ firebase-debug*.log
 functions/lib/
 .dirac-cache/
 temp/
+
+# Hemligheter (repot är publikt)
+*serviceaccount*.json
+*service-account*.json
+*-firebase-adminsdk-*.json
+gha-creds-*.json
+*.pem
+*.key
+*.p12
+
+# Lokala verktygsinställningar
+.claude/settings.local.json
+
+# Kartoriginal och kalkylblad (medlemslistor o.d.) hör inte hemma i repot
+*.ocd
+*.omap
+*.xlsx
+*.xls
+*.csv
