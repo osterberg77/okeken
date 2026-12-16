@@ -29,3 +29,5 @@
 - Fler deltagare eller punkter kräver en annan modell, t.ex. att göra-punkterna som egna dokument i en undercollection (som också passar en senare personlig att göra-lista). Det blir i så fall ett nytt beslut med ny mätning.
 - Att medlemmar ska kunna läsa arkivet är inte beslutat. Det ändrar behörighetsmodellen och kräver i så fall en ny ADR.
 - Regler och tester: `firestore.rules` ("Styrelsens protokoll"), `tests/rules/protocols.test.ts`. Rena funktioner: `src/lib/protocol.ts` (enhetstest `tests/lib/protocol.test.ts`, körs med `npx vitest run tests/lib`). Datalager: `src/lib/firebase/protocols.ts`.
+
+**Ändring 2026-12-16:** taket för att göra-punkter är höjt från 8 till 30 (8 räckte inte för ett styrelsemöte). Reglerna kontrollerar nu bara att `todos` är en lista med högst 30 poster, inte innehållet i varje punkt; format, textlängd och unika id säkerställs av klienten (`validateProtocol`). Bara styrelse och superadmin kan skriva. Resonemanget ovan om taken gäller därefter bara deltagarna, och för att göra-punkterna gäller inte längre punkterna om per post-kontroll.

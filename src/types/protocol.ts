@@ -5,8 +5,8 @@
 export const MAX_PROTOCOL_BODY = 50000;
 /** Högst så många närvarande. Taket sätts av reglernas uttrycksgräns, se firestore.rules och ADR 0009 */
 export const MAX_ATTENDEES = 10;
-/** Högst så många att göra-punkter per protokoll (se MAX_ATTENDEES) */
-export const MAX_TODOS = 8;
+/** Högst så många att göra-punkter per protokoll. Reglerna kontrollerar antalet, klienten innehållet */
+export const MAX_TODOS = 30;
 export const MAX_TODO_TEXT = 300;
 /** Gäller ögonblicksnamn: deltagare (1–200), ansvarig, sekreterare och justerare (0–200) */
 export const MAX_PROTOCOL_NAME = 200;

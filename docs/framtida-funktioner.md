@@ -60,7 +60,7 @@ Logotyper och länkar i sidfoten eller på egen sida. Kostnad: liten.
 Innehåll som bara inloggade medlemmar ser (t.ex. kontaktlistor, interna dokument). Allt statiskt prerenderas och är publikt per definition (ADR 0004), så detta kräver en annan teknik och blir därför en större förändring. Rekommendation: undvik, lägg känsligt material utanför sajten.
 
 ## 11. Styrelsens protokollarkiv
-**Status: byggs (2026-10-21), se ADR 0009.** Datamodell, regler och tester är klara; justerare väljs per protokoll (inte alltid ordföranden); deltagarlistan är bara närvarande; personer kan omnämnas i texten (`@[Namn](mention:uid)`); tak 10 närvarande och 8 att göra-punkter (reglernas uttrycksgräns). Medlemsläsning tas eventuellt senare (ny ADR). Texten nedan är underlaget från beslutet; vid avvikelse gäller ADR 0009.
+**Status: byggs (2026-10-21), se ADR 0009.** Datamodell, regler och tester är klara; justerare väljs per protokoll (inte alltid ordföranden); deltagarlistan är bara närvarande; personer kan omnämnas i texten (`@[Namn](mention:uid)`); tak 10 närvarande (reglernas uttrycksgräns) och 30 att göra-punkter. Medlemsläsning tas eventuellt senare (ny ADR). Texten nedan är underlaget från beslutet; vid avvikelse gäller ADR 0009.
 
 **Beslutat ja (2026-10-21).** Arkiv över styrelseprotokoll, skrivna och godkända direkt på sajten (kompletterar punkt 6, som gäller uppladdade PDF:er).
 

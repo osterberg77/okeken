@@ -490,7 +490,7 @@ function Editor({ session, id }: { session: Session; id: string }) {
                 Lägg till punkt
               </ActionButton>
               {todosFull && (
-                <span className="text-[13px] text-muted">Taket är {MAX_TODOS} punkter per protokoll (en gräns i databasreglerna). Samla flera uppgifter i en punkt eller ta bort någon.</span>
+                <span className="text-[13px] text-muted">Taket är {MAX_TODOS} punkter per protokoll. Samla flera uppgifter i en punkt eller ta bort någon.</span>
               )}
             </div>
           </fieldset>

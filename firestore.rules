@@ -564,13 +564,10 @@ service cloud.firestore {
     // godkännande gäller exakt den text som godkändes. Ingen status lagras; den härleds ur godkännandena
     // (src/lib/protocol.ts).
     //
-    // Tak: högst 10 närvarande och 8 att göra-punkter (MAX_ATTENDEES/MAX_TODOS i src/types/protocol.ts).
-    // Rules saknar loopar, så posterna kontrolleras plats för plats. Taket på 1000 uttryck per anrop räcker inte
-    // till fler: varje operator och funktionsanrop räknas, och en att göra-punkt kostar ungefär lika mycket som
-    // 1,5 deltagare. Mätt (innehållsändring av sekreteraren, dyraste vägen, maxlängd på alla texter): 10 deltagare
-    // + 9 punkter går igenom, alltså en punkt i marginal. Testet "fullt protokoll" i tests/rules/protocols.test.ts
-    // bevakar taket. Unikhet för uid:n och id:n kontrolleras inte här (att samla värdena i en lista för join +
-    // regex/toSet kostade mer än det ryms); klienten säkerställer den (validateProtocol i src/lib/protocol.ts).
+    // Tak: högst 10 närvarande och 30 att göra-punkter (MAX_ATTENDEES/MAX_TODOS i src/types/protocol.ts).
+    // Rules saknar loopar och har ett tak på 1000 uttryck per anrop. Deltagarna kontrolleras plats för plats;
+    // för att göra-punkterna kontrolleras bara att det är en lista och hur lång den är. Punkternas innehåll och
+    // unika id säkerställs av klienten (validateProtocol i src/lib/protocol.ts); bara styrelsen kan skriva.
     //
     // Att taggade uid finns i users kontrolleras inte (en get per uid ryms inte i gränsen för dokumentläsningar).
     // Sekreterare och justerare bevisar sin identitet när de godkänner (de måste vara inloggade som den uid:n och
@@ -600,17 +597,6 @@ service cloud.firestore {
         && a.name.matches('(?s).{1,200}');
     }
 
-    // Att göra { id, text, assigneeUid, assigneeName, done }: id är klientens eget stabila id (för att senare
-    // kunna lyftas ut till personliga att göra-listor), assigneeUid null = ingen ansvarig.
-    function validTodo(t) {
-      return t.size() == 5
-        && t.id.matches('[A-Za-z0-9_-]{1,64}')
-        && t.text.matches('(?s).{1,300}')
-        && (t.assigneeUid == null || t.assigneeUid.matches('[A-Za-z0-9_-]{1,128}'))
-        && t.assigneeName.matches('(?s).{0,200}')
-        && t.done is bool;
-    }
-
     function validAttendees(l) {
       let n = l.size();
       return l is list && n <= 10
@@ -626,19 +612,6 @@ service cloud.firestore {
         && (n < 10 || validAttendee(l[9]));
     }
 
-    function validTodos(l) {
-      let n = l.size();
-      return l is list && n <= 8
-        && (n < 1 || validTodo(l[0]))
-        && (n < 2 || validTodo(l[1]))
-        && (n < 3 || validTodo(l[2]))
-        && (n < 4 || validTodo(l[3]))
-        && (n < 5 || validTodo(l[4]))
-        && (n < 6 || validTodo(l[5]))
-        && (n < 7 || validTodo(l[6]))
-        && (n < 8 || validTodo(l[7]));
-    }
-
     // Sekreterare och justerare: uid eller null (inte utsedd än), aldrig samma person
     function validProtocolContent(d) {
       return d.meetingAt is timestamp
@@ -650,7 +623,7 @@ service cloud.firestore {
         && d.secretaryName.matches('(?s).{0,200}')
         && d.adjusterName.matches('(?s).{0,200}')
         && validAttendees(d.attendees)
-        && validTodos(d.todos);
+        && d.todos is list && d.todos.size() <= 30;
     }
 
     function protocolLocked(d) {
