@@ -7,7 +7,6 @@ Implementationsdetaljer, skisser och beslut för OK Eken-sajten.
 | [plan.md](plan.md) | Sammanfattning av hela planen, v1-scope och byggordning (börja här) |
 | [arkitektur.md](arkitektur.md) | Systemöversikt, statiskt vs dynamiskt, byggflöde |
 | [datamodell.md](datamodell.md) | Firestore-collections och Storage-struktur (utkast) |
-| [underlag/](underlag/) | Äldre underlag: designriktning, funktionskrav, analys av gamla sajten |
 | [roller-och-behorigheter.md](roller-och-behorigheter.md) | Roller, behörigheter, custom claims |
 | [eventor.md](eventor.md) | Eventor-koppling och urval av tävlingar |
 | [deploy.md](deploy.md) | GitHub Actions och Firebase Hosting |

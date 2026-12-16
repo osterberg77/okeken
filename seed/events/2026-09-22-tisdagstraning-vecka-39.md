@@ -6,7 +6,6 @@ endsAt: 2026-09-27T12:00:00+02:00
 location:
   name: Borthåckla, Håckla
   mapUrl: https://maps.app.goo.gl/iLAHC8JvgAKYKDAZ6
-courseSetter: Karolina Rönnbäck
 livelox: https://www.livelox.com/Events/Show/203279/Hostjakten
 oldUrl: https://www.okeken.se/traningskalender/tisdagstr%C3%A4ning-vecka-39
 ---

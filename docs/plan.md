@@ -4,7 +4,7 @@ Utgångspunkt för bygget. Detaljer finns i övriga dokument i `docs/`; vid konf
 
 ## Mål
 
-Ersätta okeken.se (Wix) med en snabb, statisk och sökbar sajt plus ett enkelt CMS för träningar, tävlingar och events. Utseende enligt vald designriktning (se `underlag/designriktning.md` och `skisser/`). Liten klubb, lite trafik: enkelt och publiceringsvänligt prioriteras.
+Ersätta okeken.se (Wix) med en snabb, statisk och sökbar sajt plus ett enkelt CMS för träningar, tävlingar och events. Utseende enligt vald designriktning (se `skisser/`). Liten klubb, lite trafik: enkelt och publiceringsvänligt prioriteras.
 
 ## Beslutat
 
@@ -169,7 +169,7 @@ Genomgången gav: inga tvingande lagkrav för en idrottsförening (DOS-lagen och
 
 ## Startinnehåll
 
-Rådata från gamla sajten (sidtexter, JSON-data, 107 nedladdade PDF:er, privata kontakter) ligger **utanför repot** i `Projects/okeken/gamla-sajten/` (arkiv, se dess `content/README.md`). Det som bedöms ha framtida värde väljs ut och läggs i `seed/` i repot (Markdown/JSON) respektive Storage vid migrering. Logotyper i `assets/logo/`. Äldre underlag i `docs/underlag/`.
+Rådata från gamla sajten (sidtexter, JSON-data, 107 nedladdade PDF:er, privata kontakter) ligger **utanför repot** i `Projects/okeken/gamla-sajten/` (arkiv, se dess `content/README.md`). Det som bedöms ha framtida värde väljs ut och läggs i `seed/` i repot (Markdown/JSON) respektive Storage vid migrering. Logotyper i `assets/logo/`.
 
 ## Öppna frågor
 

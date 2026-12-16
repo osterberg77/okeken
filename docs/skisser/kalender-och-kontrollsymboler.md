@@ -116,5 +116,5 @@ SVG som fyller panelen (`viewBox="0 0 1240 260"`, `preserveAspectRatio="xMidYMid
 - Meny och inloggning ligger högst upp, ca 15 % ner från loggans överkant (`margin-top: 23px`), `align-items: flex-start`. **Menytext 30 px**, `padding: 10px 24px`, aktiv flik vit pill. Meny: Kalender, Om oss, Bli medlem. Ingen rubrik/ingress ovanför kalendern; kalendern tar den platsen.
 - Profil (inloggad): cirkel 56 px uppe i hörnet, `linear-gradient(135deg,#C9A7DA,#8A4B9E)`, initial, vit ring `0 0 0 3px #fff`, meny "Min profil".
 - Färger: accent `#8A4B9E`, text `#2B2838`, dämpad text `#5F5A72` / `#8A859C`, bakgrund `#FBFAFD`, kortyta `#fff`, mörk footer `#2B2838`, sekundär pastell `#F1E8F6`. Dekorativa suddiga cirklar i lila (uppe till höger) och grönt (till vänster).
-- Typsnitt: **DM Sans** (rubriker, siffror) och **Inter** (brödtext). Notera att äldre notis i `docs/underlag/designriktning.md` säger Plus Jakarta Sans; detta förslag har ersatt det.
+- Typsnitt: **DM Sans** (rubriker, siffror) och **Inter** (brödtext). Notera att en äldre notis om designriktningen säger Plus Jakarta Sans; detta förslag har ersatt det.
 - Tillgänglighet: veckodagsceller är riktiga `<button>` med `aria-label` ("tisdag 19 maj"), symbolerna `aria-hidden`.

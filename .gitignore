@@ -21,8 +21,6 @@ gha-creds-*.json
 *.key
 *.p12
 
-# Lokala verktygsinställningar
-.claude/settings.local.json
 
 # Kartoriginal och kalkylblad (medlemslistor o.d.) hör inte hemma i repot
 *.ocd
@@ -30,3 +28,8 @@ gha-creds-*.json
 *.xlsx
 *.xls
 *.csv
+
+# Interna arbetsdokument: finns bara lokalt
+CLAUDE.md
+.claude/
+docs/underlag/
