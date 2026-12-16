@@ -4,6 +4,7 @@
     "cleanUrls": true,
     "trailingSlash": false,
     "redirects": [
+      { "source": "/start", "destination": "/", "type": 301 },
       { "source": "/traningskalender", "destination": "/", "type": 301 },
       { "source": "/traningskalender/**", "destination": "/", "type": 301 },
       { "source": "/admin/medlemsavgift", "destination": "/admin/installningar", "type": 301 },

@@ -1,35 +1,15 @@
 ---
-// Tillfällig startsida fram till lanseringen 17 december 2026.
-// Den riktiga startsidan (kalendern) ligger under tiden på /start.
-import '../styles/global.css';
+import Calendar from '../components/Calendar';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCalendarEvents } from '../lib/events';
+import { dayKey } from '../lib/time';
 
-const title = 'OK Eken – ny hemsida 17 december';
-const description = 'OK Ekens nya hemsida går live den 17 december.';
-const ogImage = new URL('/og-default.png', Astro.site).href;
+const events = await getCalendarEvents();
+const siteUrl = Astro.site!.origin;
 ---
 
-<!doctype html>
-<html lang="sv">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
-    <meta property="og:site_name" content="OK Eken" />
-    <meta property="og:locale" content="sv_SE" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="OK Eken" />
-    <meta property="og:description" content={description} />
-    <meta property="og:image" content={ogImage} />
-  </head>
-  <body class="flex min-h-dvh items-center justify-center bg-canvas px-6 py-12 text-ink">
-    <main class="max-w-md text-center">
-      <img src="/logo.svg" alt="OK Eken Åtvidaberg" width="160" height="178" class="mx-auto mb-8 h-auto w-40" />
-      <h1 class="mb-4 font-display text-3xl font-bold">Ny hemsida på gång</h1>
-      <p class="text-lg text-muted">
-        OK Ekens nya hemsida går live den <strong class="whitespace-nowrap text-ink">17 december</strong>. Välkommen tillbaka då!
-      </p>
-    </main>
-  </body>
-</html>
+<BaseLayout title="OK Eken – orientering i Åtvidaberg" ogTitle="OK Eken">
+  <main id="innehall" class="mx-auto max-w-[1240px] px-4 pt-2 pb-12 sm:px-8">
+    <Calendar client:load events={events} initialToday={dayKey(new Date())} siteUrl={siteUrl} />
+  </main>
+</BaseLayout>
