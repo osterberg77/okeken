@@ -396,7 +396,8 @@ function Editor({ session }: { session: Session }) {
   const onSchedule = () => run('schedule', async () => {
     const eventId = id ?? (await persist(draft));
     if (id && dirty) await persist(draft);
-    await removeUnusedCourseFiles(draft.courseFiles);
+    // Den publicerade versionen är live tills schemat slår till: behåll dess banfiler
+    await removeUnusedCourseFiles([...draft.courseFiles, ...(record?.published?.courseFiles ?? [])]);
     await scheduleEvent(eventId, scheduleAt!, session.uid);
     setScheduleOpen(false);
     return `Schemalagt. Utkastet publiceras ${formatSchedule(scheduleAt!)} (kontrolleras var 15:e minut, sedan 1–2 min ombyggnad).`;

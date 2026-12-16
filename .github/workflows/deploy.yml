@@ -14,15 +14,18 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: deploy
-  cancel-in-progress: false
+# Köerna ligger per jobb, inte per körning: GitHub ersätter en väntande körning i samma grupp med nästa, och en
+# publicering (som hoppar över rules) fick då ersätta en väntande push och tappa regler/Functions. Nu kan en väntande
+# rules bara ersättas av en senare push, och ett väntande bygge av ett senare bygge (som har samma eller nyare innehåll).
 
 jobs:
   # Regler, index och Functions deployas bara när koden ändrats (push/manuellt), inte vid varje publicering
   # (content-published) eller nattbygge – de bygger bara om sajten.
   rules:
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    concurrency:
+      group: deploy-rules
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -45,6 +48,9 @@ jobs:
     needs: rules
     # rules hoppas över vid publicering/nattbygge; då ska bygget ändå köras
     if: ${{ !cancelled() && (needs.rules.result == 'success' || needs.rules.result == 'skipped') }}
+    concurrency:
+      group: deploy-site
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

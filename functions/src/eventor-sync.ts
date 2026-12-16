@@ -75,13 +75,15 @@ export async function syncEventor(db: Firestore, key: string): Promise<SyncResul
   const rules = { ...DEFAULTS, ...(snap.exists ? snap.data() : {}) };
 
   const from = new Date();
+  // Hämta från två veckor bakåt så att flerdagstävlingar som redan startat kommer med (Eventor filtrerar på startdatum)
+  const fetchFrom = new Date(from.getTime() - 14 * 24 * 3600 * 1000);
   const to = new Date(from);
   to.setMonth(to.getMonth() + rules.monthsAhead);
 
   const [events, orgs] = await Promise.all([
     get(
       `events?organisationIds=${rules.organisationIds.join(',')}` +
-        `&fromDate=${ymd(from)}%2000:00:00&toDate=${ymd(to)}%2023:59:59`,
+        `&fromDate=${ymd(fetchFrom)}%2000:00:00&toDate=${ymd(to)}%2023:59:59`,
       key,
     ),
     get('organisations', key),
@@ -102,10 +104,13 @@ export async function syncEventor(db: Firestore, key: string): Promise<SyncResul
     const organiserId = e.Organiser?.OrganisationId !== undefined ? Number(e.Organiser.OrganisationId) : null;
     const classificationId = Number(e.EventClassificationId);
     const disciplineId = Number(e.DisciplineId);
+    const endsAt = Timestamp.fromDate(stockholmToDate(finish.Date, allDay ? '23:59:59' : finish.Clock));
+    // Redan avslutade (från den bakåtblickande hämtningen) tas inte med; de rensas som tidigare nedan
+    if (endsAt.toMillis() < from.getTime()) continue;
     fetched.set(id, {
       name: String(e.Name),
       startsAt: Timestamp.fromDate(stockholmToDate(start.Date, start.Clock)),
-      endsAt: Timestamp.fromDate(stockholmToDate(finish.Date, allDay ? '23:59:59' : finish.Clock)),
+      endsAt,
       allDay,
       organiserId,
       organiserName: (organiserId !== null && orgNames.get(organiserId)) || '',
