@@ -9,7 +9,7 @@ Gör hela rundan i huvudsessionen (ingen subagent, se CLAUDE.md). Svara Erik på
 Argument efter `/it-triage` är fritext från Erik, t.ex. "bara läs" (hoppa över steg 4–6) eller "posta change-log".
 
 Gruppen: **"OK Eken - hemsidebygge"**, JID `120363413962914017@g.us` (slå annars upp på namn med `list_chats`).
-Loggen: `/Users/erikosterberg/.claude/projects/-Users-erikosterberg-progg-okeken/memory/whatsapp-feedback-log.md` (minnet `whatsapp-feedback-log`). Den håller "Senast läst", personer och ärendetabellen.
+Loggen: `/Users/erikosterberg/.claude-privat/projects/-Users-erikosterberg-progg-okeken/memory/whatsapp-feedback-log.md` (minnet `whatsapp-feedback-log`). Den håller "Senast läst", personer och ärendetabellen.
 
 ## 1. Kolla bryggan
 
