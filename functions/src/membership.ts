@@ -92,7 +92,9 @@ export async function createPayment(db: Firestore, req: MembershipRequest, uid: 
     if (!cat) throw new InvalidMembershipRequest('category');
     return { name: p.name, categoryId: cat.id, categoryLabel: cat.label };
   });
-  const { amount } = calculate(categories, fees.family ?? null, people.map((p) => p.categoryId));
+  // Äldre avgiftstabeller saknar maxAdults; samma standard som formuläret (src/lib/firebase/membership.ts)
+  const family = fees.family ? { ...fees.family, maxAdults: fees.family.maxAdults ?? 2 } : null;
+  const { amount } = calculate(categories, family, people.map((p) => p.categoryId));
   if (amount <= 0) throw new InvalidMembershipRequest('amount');
 
   // Koden ska vara unik inom året så att kassören kan matcha mot kontoutdraget
