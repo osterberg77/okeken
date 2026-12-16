@@ -4,7 +4,7 @@ import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://okeken.web.app',
+  site: 'https://okeken.se',
   output: 'static',
   // Matchar Hosting (cleanUrls, trailingSlash: false): /event/x, inte /event/x/
   trailingSlash: 'never',

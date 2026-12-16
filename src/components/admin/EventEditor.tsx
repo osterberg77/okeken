@@ -973,7 +973,7 @@ function SharePreview({ title, excerpt, image }: { title: string; excerpt: strin
       <div className="max-w-[500px] overflow-hidden rounded-lg border border-[#dadde1] bg-[#f0f2f5] font-[system-ui]">
         <img src={displayUrl(image.url)} alt="" width={1200} height={628} className="block aspect-[1.91/1] w-full bg-white object-cover" />
         <div className="min-w-0 border-t border-[#dadde1] p-3">
-          <div className="text-xs text-[#65676b] uppercase">okeken.web.app</div>
+          <div className="text-xs text-[#65676b] uppercase">okeken.se</div>
           <div className="truncate text-base font-semibold text-[#050505]">{title}</div>
           <div className="line-clamp-2 text-sm text-[#65676b]">{excerpt || 'Första stycket i texten visas här.'}</div>
         </div>
@@ -984,7 +984,7 @@ function SharePreview({ title, excerpt, image }: { title: string; excerpt: strin
     <div className="flex max-w-[500px] items-center gap-3 overflow-hidden rounded-lg border border-[#dadde1] bg-[#f0f2f5] p-3 font-[system-ui]">
       <img src="/logo.svg" alt="" className="h-16 w-14 flex-none object-contain" />
       <div className="min-w-0">
-        <div className="text-xs text-[#65676b] uppercase">okeken.web.app</div>
+        <div className="text-xs text-[#65676b] uppercase">okeken.se</div>
         <div className="truncate text-base font-semibold text-[#050505]">{title}</div>
         <div className="line-clamp-2 text-sm text-[#65676b]">{excerpt || 'Första stycket i texten visas här.'}</div>
       </div>

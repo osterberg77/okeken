@@ -11,7 +11,7 @@
 
 ## Firebase-projekt
 
-- Projekt-id `okeken` (Hosting: `okeken.web.app`), skapat 2026-10-20 på Eriks Google-konto.
+- Projekt-id `okeken` (Hosting: `okeken.se`, även `okeken.web.app`), skapat 2026-10-20 på Eriks Google-konto.
 - Region **europe-north1** för Firestore, Storage och Functions (närmast, kan inte ändras i efterhand).
 - Blaze-plan med budgetlarm (t.ex. 50 kr/månad).
 

@@ -18,7 +18,7 @@ Ersätta okeken.se (Wix) med en snabb, statisk och sökbar sajt plus ett enkelt 
 - **Filer:** PDF:er från gamla sajten (Eken-Nytt, spårkartor, dokument) ligger i arkivet utanför repot. Det som behövs läggs i Storage vid migrering. Repot hålls litet: kod, dokumentation och `seed/` (Markdown/JSON).
 - **Resultat och träningar** (v1.1) är en enkel digital variant av dagens papperslistor (namn, bana, tid, kommentar), inmatad av publicerare/banläggare. Ingen import.
 - **Sökindex:** publicerade events och sidor ingår automatiskt i Pagefind eftersom allt prerenderas.
-- **Hosting-adress:** `okeken.web.app` (eller närliggande) tills vidare; okeken.se (Loopia) pekas om vid lansering.
+- **Hosting-adress:** `okeken.se` (Loopia-DNS pekar på Firebase Hosting sedan 2026-12-15; `www.okeken.se` skickas vidare). `okeken.web.app` fungerar också, men canonical-länkarna pekar på okeken.se.
 - **Livelox parkerat.** Närvaroregistrering utanför v1.
 
 ## Förslag (bekräfta vid scaffolding)
@@ -135,7 +135,7 @@ Justeringar efter första användartestet (2026-10-21): listans ordning när man
 
 - Omdirigeringar från gamla adresser behövs inte (beslut 2026-10-22: vi byter sida när den nya är klar).
 - Informationsbladet, Eken-Nytt-arkivet, nyheter och blogg tas senare.
-- Domän okeken.se ägs av klubben och ligger hos Loopia. DNS pekas om till Firebase Hosting vid lansering.
+- Domän okeken.se ägs av klubben och ligger hos Loopia. DNS pekar på Firebase Hosting sedan 2026-12-15 (okeken.se och www.okeken.se är godkända domäner i Firebase Auth).
 - Wix avvecklas först efter att PDF:er sparats (se `gamla-sajten/scripts/fetch-wix-assets.sh`) och sajten är live.
 
 ## GDPR
