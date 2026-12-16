@@ -110,15 +110,30 @@ describe('membershipPayments', () => {
     await assertFails(setDoc(doc(as('board'), 'membershipPayments', 'new'), payment({ source: 'web' })));
   });
   it('styrelsen registrerar betalning för hand', async () => {
-    const manual = payment({ source: 'manual', status: 'paid', createdBy: 'board', paidBy: 'board', paidAt: new Date() });
+    const manual = payment({ source: 'manual', status: 'paid', createdBy: 'board', paidBy: 'board', paidAt: serverTimestamp(), createdAt: serverTimestamp(), updatedAt: serverTimestamp() });
     await assertSucceeds(setDoc(doc(as('board'), 'membershipPayments', 'm1'), manual));
     await assertFails(setDoc(doc(as('board'), 'membershipPayments', 'm2'), { ...manual, amount: -5 }));
     await assertFails(setDoc(doc(as('board'), 'membershipPayments', 'm3'), { ...manual, status: 'refunded' }));
     await assertFails(setDoc(doc(as('publisher'), 'membershipPayments', 'm4'), { ...manual, createdBy: 'publisher' }));
   });
+  it('handregistrerad betalning kan inte antedateras eller sättas i någon annans namn', async () => {
+    const manual = payment({ source: 'manual', status: 'paid', createdBy: 'board', paidBy: 'board', paidAt: serverTimestamp(), createdAt: serverTimestamp(), updatedAt: serverTimestamp() });
+    await assertFails(setDoc(doc(as('board'), 'membershipPayments', 'm5'), { ...manual, paidAt: new Date('2025-01-01') }));
+    await assertFails(setDoc(doc(as('board'), 'membershipPayments', 'm6'), { ...manual, createdAt: new Date('2025-01-01') }));
+    await assertFails(setDoc(doc(as('board'), 'membershipPayments', 'm7'), { ...manual, paidBy: 'super' }));
+    await assertFails(setDoc(doc(as('board'), 'membershipPayments', 'm8'), { ...manual, status: 'pending' }));
+    const { note: _note, ...missingNote } = manual;
+    await assertFails(setDoc(doc(as('board'), 'membershipPayments', 'm9'), missingNote));
+  });
   it('styrelsen markerar betald, men belopp och personer ligger fast', async () => {
     const ref = doc(as('board'), 'membershipPayments', 'p1');
-    await assertSucceeds(updateDoc(ref, { status: 'paid', paidAt: new Date(), paidBy: 'board', updatedAt: new Date() }));
+    await assertFails(updateDoc(ref, { status: 'paid', paidAt: new Date('2025-01-01'), paidBy: 'board', updatedAt: serverTimestamp() }));
+    await assertFails(updateDoc(ref, { status: 'paid', paidAt: serverTimestamp(), paidBy: 'super', updatedAt: serverTimestamp() }));
+    await assertFails(updateDoc(ref, { status: 'paid', paidAt: serverTimestamp(), paidBy: 'board', updatedAt: new Date() }));
+    await assertSucceeds(updateDoc(ref, { status: 'paid', paidAt: serverTimestamp(), paidBy: 'board', updatedAt: serverTimestamp() }));
+    // Tillbaka till väntande nollställer betaluppgifterna
+    await assertFails(updateDoc(ref, { status: 'pending', updatedAt: serverTimestamp() }));
+    await assertSucceeds(updateDoc(ref, { status: 'pending', paidAt: null, paidBy: null, updatedAt: serverTimestamp() }));
     await assertFails(updateDoc(doc(as('board'), 'membershipPayments', 'p1'), { amount: 1 }));
     await assertFails(updateDoc(doc(as('board'), 'membershipPayments', 'p1'), { uid: 'board' }));
   });

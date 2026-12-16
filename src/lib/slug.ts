@@ -34,6 +34,14 @@ export const RESERVED_PAGE_SLUGS: readonly string[] = [
   'traningskalender',
   'medlemsavgift',
   'ute',
+  'start',
+  'profil',
+  'kartor',
+  'meddelanden',
+  'integritet',
+  'dokument',
+  'om-ok-eken',
+  'banlaggning-purple-pen',
 ];
 
 /**

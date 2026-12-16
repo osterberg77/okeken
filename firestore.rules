@@ -352,7 +352,8 @@ service cloud.firestore {
     // Håll listan synkad med RESERVED_PAGE_SLUGS i src/lib/slug.ts.
     function reservedPageSlugs() {
       return ['event', 'admin', 'sok', 'logga-in', 'pagefind', 'api', 'assets', '404', 'index', 'kalender',
-        'traningskalender', 'medlemsavgift', 'ute'];
+        'traningskalender', 'medlemsavgift', 'ute', 'start', 'profil', 'kartor', 'meddelanden', 'integritet', 'dokument',
+        'om-ok-eken', 'banlaggning-purple-pen'];
     }
 
     match /pages/{pageId} {
@@ -748,6 +749,15 @@ service cloud.firestore {
         && d.note is string && d.note.size() <= 500;
     }
 
+    // Betald = markerad nu av den inloggade; annars inga betaluppgifter. Statusen kan inte antedateras eller
+    // skrivas i någon annans namn.
+    function validPaidBy() {
+      let d = request.resource.data;
+      return d.status == 'paid'
+        ? d.paidBy == request.auth.uid && d.paidAt == request.time
+        : d.paidBy == null && d.paidAt == null;
+    }
+
     match /membershipFees/{year} {
       allow read: if true;
       allow create, update: if canManageMembership()
@@ -763,12 +773,19 @@ service cloud.firestore {
       allow create: if canManageMembership()
         && request.resource.data.keys().hasOnly(['year', 'reference', 'payerName', 'payerEmail', 'uid', 'people', 'amount',
           'status', 'source', 'note', 'createdAt', 'createdBy', 'updatedAt', 'paidAt', 'paidBy'])
+        && request.resource.data.keys().hasAll(['year', 'reference', 'payerName', 'payerEmail', 'uid', 'people', 'amount',
+          'status', 'source', 'note', 'createdAt', 'createdBy', 'updatedAt', 'paidAt', 'paidBy'])
         && request.resource.data.source == 'manual'
         && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time
+        && validPaidBy()
         && validPaymentChange();
       // Styrelsen ändrar status, anteckning och betaltid; personer, belopp och referens ligger fast
       allow update: if canManageMembership()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'note', 'paidAt', 'paidBy', 'updatedAt'])
+        && request.resource.data.updatedAt == request.time
+        && validPaidBy()
         && validPaymentChange();
       allow delete: if canManageMembership() && resource.data.status != 'paid';
     }
