@@ -351,7 +351,11 @@ export default function Calendar({ events, initialToday, siteUrl }: Props) {
 
 function EventRow({ event, selected, onClick }: { event: CalEvent; selected: boolean; onClick: (ev: MouseEvent) => void }) {
   const time = event.allDay ? '' : formatEventTime(event.startsAt, event.endsAt);
-  const meta = [keyWeekdayShort(event.startDay), time, event.location?.name ?? event.organiser].filter(Boolean).join(' · ');
+  const multiDay = event.endDay > event.startDay;
+  const when = multiDay
+    ? `${keyDayOfMonth(event.startDay)} ${keyMonthShort(event.startDay)} – ${keyDayOfMonth(event.endDay)} ${keyMonthShort(event.endDay)}`
+    : keyWeekdayShort(event.startDay);
+  const meta = [when, time, event.location?.name ?? event.organiser].filter(Boolean).join(' · ');
   return (
     <a
       href={event.state ? `/admin/event?id=${event.adminId}` : `/event/${event.slug}`}
